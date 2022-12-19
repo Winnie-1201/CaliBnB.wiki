@@ -65,5 +65,10 @@ store = {
       optionalOrderedList: [],
     },
   },
+  wishlist: {
+    [wishlistId]: {
+      wishlistData
+    }
+  }
 };
 ```
