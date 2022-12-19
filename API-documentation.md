@@ -388,7 +388,7 @@ Creates and returns a new spot.
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "images": [img1, img2, ...],
+      "images": "img1Id, img2Id, ...",
       "previewImg": "image"
     }
     ```
@@ -412,7 +412,7 @@ Creates and returns a new spot.
       "price": 123,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
-      "images": [img1, img2, ...],
+      "images": "img1Id, img2Id, ...",
       "previewImg": "image"
     }
     ```
@@ -465,7 +465,7 @@ Updates and returns an existing spot.
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "images": [img1, img2, ...],
+      "images": "img1Id, img2Id, ...",
       "previewImg": "image",
     }
     ```
@@ -487,7 +487,7 @@ Updates and returns an existing spot.
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "images": [img1, img2, ...],
+      "images": "img1Id, img2Id, ...",
       "previewImg": "image",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
@@ -1562,7 +1562,7 @@ Create and return new images for a spot specified by id.
 
     ```json
     {
-      "images": [img1, img2, ...]
+      "images": "img1Id, img2Id, ...",
       "preview_img": "img1"
     }
     ```
@@ -1575,7 +1575,7 @@ Create and return new images for a spot specified by id.
 
     ```json
     {
-      images: [
+      "Images": [
         {
           "id": 1,
           "url": "image url",
