@@ -152,6 +152,7 @@ user's information.
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "password": "secret password"
+      "confirm": "secret password"
     }
     ```
 
@@ -251,15 +252,14 @@ Returns all the spots.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
-          "previewImage": "image url"
+          "previewImage": "image url",
+          "imageList": "imgId, imgId, ..."
         }
       ]
     }
@@ -291,8 +291,6 @@ Returns all the spots owned (created) by the current user.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
@@ -329,8 +327,6 @@ Returns the details of a spot specified by its id.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
@@ -389,11 +385,11 @@ Creates and returns a new spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
-      "price": 123
+      "price": 123,
+      "images": [img1, img2, ...],
+      "previewImg": "image"
     }
     ```
 
@@ -411,13 +407,13 @@ Creates and returns a new spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "updatedAt": "2021-11-19 20:39:36",
+      "images": [img1, img2, ...],
+      "previewImg": "image"
     }
     ```
 
@@ -440,57 +436,12 @@ Creates and returns a new spot.
         "lng": "Longitude is not valid",
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
-        "price": "Price per day is required"
+        "price": "Price per day is required",
+        "image": "preview image is required."
       }
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
-
-Create and return a new image for a spot specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/spots/:spotId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
 ### Edit a Spot
 
@@ -511,11 +462,11 @@ Updates and returns an existing spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
-      "price": 123
+      "price": 123,
+      "images": [img1, img2, ...],
+      "previewImg": "image",
     }
     ```
 
@@ -533,11 +484,11 @@ Updates and returns an existing spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
+      "images": [img1, img2, ...],
+      "previewImg": "image",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -558,11 +509,10 @@ Updates and returns an existing spot.
         "city": "City is required",
         "state": "State is required",
         "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
-        "price": "Price per day is required"
+        "price": "Price per day is required",
+        "image": "Preview image is required."
       }
     }
     ```
@@ -642,8 +592,13 @@ Returns all the reviews written by the current user.
           "id": 1,
           "userId": 1,
           "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
+          "content": "This was an awesome spot!",
+          "cleanliness": 5,
+          "check-in": 5,
+          "communication": 5,
+          "value": 5,
+          "location": 5,
+          "accuracy": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
@@ -657,19 +612,11 @@ Returns all the reviews written by the current user.
             "address": "123 Disney Lane",
             "city": "San Francisco",
             "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
+            "country": "United States of America"
             "name": "App Academy",
             "price": 123,
             "previewImage": "image url"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
+          }
         }
       ]
     }
@@ -698,21 +645,20 @@ Returns all the reviews that belong to a spot specified by id.
           "id": 1,
           "userId": 1,
           "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
+          "content": "This was an awesome spot!",
+          "cleanliness": 5,
+          "check-in": 5,
+          "communication": 5,
+          "value": 5,
+          "location": 5,
+          "accuracy": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
             "id": 1,
             "firstName": "John",
             "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
+          }
         }
       ]
     }
@@ -745,8 +691,13 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "content": "This was an awesome spot!",
+      "cleanliness": 5,
+      "check-in": 5,
+      "communication": 5,
+      "value": 5,
+      "location": 5,
+      "accuracy": 5,
     }
     ```
 
@@ -761,8 +712,13 @@ Create and return a new review for a spot specified by id.
       "id": 1,
       "userId": 1,
       "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "content": "This was an awesome spot!",
+      "cleanliness": 5,
+      "check-in": 5,
+      "communication": 5,
+      "value": 5,
+      "location": 5,
+      "accuracy": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -780,7 +736,12 @@ Create and return a new review for a spot specified by id.
       "statusCode": 400,
       "errors": {
         "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
+        "cleanliness": "Stars must be an integer from 1 to 5",
+        "check-in": "Stars must be an integer from 1 to 5",
+        "communication": "Stars must be an integer from 1 to 5",
+        "value": "Stars must be an integer from 1 to 5",
+        "location": "Stars must be an integer from 1 to 5",
+        "accuracy": "Stars must be an integer from 1 to 5",
       }
     }
     ```
@@ -811,64 +772,6 @@ Create and return a new review for a spot specified by id.
     }
     ```
 
-### Add an Image to a Review based on the Review's id
-
-Create and return a new image for a review specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:reviewId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Cannot add any more images because there is a maximum of 10
-  images per resource
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached",
-      "statusCode": 403
-    }
-    ```
 
 ### Edit a Review
 
@@ -885,8 +788,13 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "content": "This was an awesome spot!",
+      "cleanliness": 4,
+      "check-in": 5,
+      "communication": 3,
+      "value": 5,
+      "location": 5,
+      "accuracy": 4,
     }
     ```
 
@@ -901,8 +809,13 @@ Update and return an existing review.
       "id": 1,
       "userId": 1,
       "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "content": "This was an awesome spot!",
+      "cleanliness": 4,
+      "check-in": 5,
+      "communication": 3,
+      "value": 5,
+      "location": 5,
+      "accuracy": 4,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -920,8 +833,12 @@ Update and return an existing review.
       "statusCode": 400,
       "errors": {
         "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
-      }
+        "cleanliness": "Stars must be an integer from 1 to 5",
+        "check-in": "Stars must be an integer from 1 to 5",
+        "communication": "Stars must be an integer from 1 to 5",
+        "value": "Stars must be an integer from 1 to 5",
+        "location": "Stars must be an integer from 1 to 5",
+        "accuracy": "Stars must be an integer from 1 to 5",
     }
     ```
 
@@ -1006,8 +923,6 @@ Return all the bookings that the current user has made.
             "city": "San Francisco",
             "state": "California",
             "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
             "name": "App Academy",
             "price": 123,
             "previewImage": "image url"
@@ -1137,7 +1052,7 @@ Create and return a new booking from a spot specified by id.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "endDate": "endDate cannot be on or before startDate"
+        "endDate": "endDate cannot be on or before startDate",
       }
     }
     ```
@@ -1320,7 +1235,251 @@ Delete an existing booking.
     }
     ```
 
+## Experiences
+
+### Get all of the current Users's experiences
+
+Return all the experiences that the current user has shared
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /experiences/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Experiences": [
+        {
+          "id": 1,
+          "userId": 2,
+          "duration": "2 weeks",
+          "tags": ["road trip", "excited"],
+          "content": "The content details of the experience",
+          "name": "The name of the experience"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get all experiences for a Spot based on the Spot's id
+
+Return all the experiences for a spot specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /spots/:spotId/experiences
+  * Body: none
+
+* Successful Response:
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Experiences": [
+        {
+          "id": 1,
+          "userId": 2,
+          "duration": "2 weeks",
+          "tags": ["road trip", "excited"],
+          "content": "The content details of the experience",
+          "name": "The name of the experience"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create an Experience from spots based on the Spots' id.
+
+Create and return a new experience from the spots specified by ids.
+
+* Require Authentication: true
+* Require proper authorization: Spot must NOT belong to the current user
+* Request
+  * Method: POST
+  * URL: /spots/:spotId/experiences
+  * Body:
+
+    ```json
+    {
+      "duration": "2 weeks",
+      "tags": ["road trip", "excited"],
+      "content": "The content details of the experience",
+      "name": "The name of the experience"
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
+### Edit an Experience
+
+Update and return an existing experience.
+
+* Require Authentication: true
+* Require proper authorization: Experience must belong to the current user
+* Request
+  * Method: POST
+  * URL: /spots/:spotId/experiences
+  * Body:
+
+    ```json
+    {
+      "duration": "1 weeks",
+      "tags": ["road trip", "excited"],
+      "content": "The content details of the experience",
+      "name": "The name of the experience"
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
+### Delete an Experience
+
+Delete an existing experience.
+
+* Require Authentication: true
+* Require proper authorization: Experience must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /experiences/:experienceId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Booking with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
 ## IMAGES
+
+### Add images to a spot
+
+Create and return new images for a spot specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: POST
+  * URL: /spots/:spotId/spot-images
+  * spotImages/
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "images": [img1, img2, ...]
+      "preview_img": "img1"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      images: [
+        {
+          "id": 1,
+          "url": "image url",
+          "preview": true
+        },
+        {
+          "id": 2,
+          "url": "image url",
+          "preview": false
+        },
+      ]
+
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
 ### Delete a Spot Image
 
@@ -1359,43 +1518,6 @@ Delete an existing image for a Spot.
     }
     ```
 
-### Delete a Review Image
-
-Delete an existing image for a Review.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/review-images/:imageId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-* Error response: Couldn't find a Review Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review Image couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
 ## Add Query Filters to Get All Spots
 
 Return spots filtered by query parameters.
@@ -1407,10 +1529,7 @@ Return spots filtered by query parameters.
   * Query Parameters
     * page: integer, minimum: 1, maximum: 10, default: 1
     * size: integer, minimum: 1, maximum: 20, default: 20
-    * minLat: decimal, optional
-    * maxLat: decimal, optional
-    * minLng: decimal, optional
-    * maxLng: decimal, optional
+    * location: string, optional
     * minPrice: decimal, optional, minimum: 0
     * maxPrice: decimal, optional, minimum: 0
   * Body: none
@@ -1431,8 +1550,6 @@ Return spots filtered by query parameters.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
@@ -1459,12 +1576,9 @@ Return spots filtered by query parameters.
       "errors": {
         "page": "Page must be greater than or equal to 1",
         "size": "Size must be greater than or equal to 1",
-        "maxLat": "Maximum latitude is invalid",
-        "minLat": "Minimum latitude is invalid",
-        "minLng": "Maximum longitude is invalid",
-        "maxLng": "Minimum longitude is invalid",
         "minPrice": "Maximum price must be greater than or equal to 0",
         "maxPrice": "Minimum price must be greater than or equal to 0"
       }
     }
     ```
+
