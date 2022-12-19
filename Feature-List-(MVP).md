@@ -17,6 +17,7 @@ new account creation, log in, log out, and guest/demo login
 
 
 ## Reviews (Full CRUD)
+
 * Users can view all reviews of a spot.
 * Logged in users can leave a review to the spots they stayed.
 
@@ -32,22 +33,28 @@ new account creation, log in, log out, and guest/demo login
 
 
 ## Wishlist
+
 * Logged in users can create and delete a wishlist.
 * Logged in users can add spots to the wishlist.
 
 
 ## Google Maps on search (Plan)
+
 * Users can view and search spots on Maps.
 
+
 ## Messaging (Plan)
+
 * Logged in users can message to the spot host (socket)
 * Logged in users will receive message from the host once they book a spot.
 * Logged in users will receive notification when new message comes in.
 
 
-## User/host profiles
+## User/host profiles (Plan)
+
 * Logged in users can view, update their own profiles page
 
 
-## AWS Upload
+## AWS Upload (Plan)
+
 * Logged in users can upload images to their spots by using AWS upload.
