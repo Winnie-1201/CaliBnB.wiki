@@ -58,3 +58,8 @@ new account creation, log in, log out, and guest/demo login
 ## AWS Upload (Plan)
 
 * Logged in users can upload images to their spots by using AWS upload.
+
+
+## Experiences Sharing
+* Users can view the experiences related to the spot.
+* Logged in users can share their experiences about the place they stayed.
