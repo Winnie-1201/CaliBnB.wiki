@@ -1235,7 +1235,7 @@ Delete an existing booking.
     }
     ```
 
-## Experiences
+## EXPERIENCES
 
 ### Get all of the current Users's experiences
 
@@ -1244,7 +1244,7 @@ Return all the experiences that the current user has shared
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /experiences/current
+  * URL: /api/experiences/current
   * Body: none
 
 * Successful Response
@@ -1270,6 +1270,7 @@ Return all the experiences that the current user has shared
     }
     ```
 
+
 ### Get all experiences for a Spot based on the Spot's id
 
 Return all the experiences for a spot specified by id.
@@ -1277,7 +1278,7 @@ Return all the experiences for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /spots/:spotId/experiences
+  * URL: /spi/spots/:spotId/experiences
   * Body: none
 
 * Successful Response:
@@ -1316,6 +1317,7 @@ Return all the experiences for a spot specified by id.
     }
     ```
 
+
 ### Create an Experience from spots based on the Spots' id.
 
 Create and return a new experience from the spots specified by ids.
@@ -1324,7 +1326,7 @@ Create and return a new experience from the spots specified by ids.
 * Require proper authorization: Spot must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /spots/:spotId/experiences
+  * URL: /api/experiences
   * Body:
 
     ```json
@@ -1358,7 +1360,7 @@ Update and return an existing experience.
 * Require proper authorization: Experience must belong to the current user
 * Request
   * Method: POST
-  * URL: /spots/:spotId/experiences
+  * URL: /api/experiences/:experienceId
   * Body:
 
     ```json
@@ -1392,7 +1394,7 @@ Delete an existing experience.
 * Require proper authorization: Experience must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /experiences/:experienceId
+  * URL: /api/experiences/:experienceId
   * Body: none
 
 * Successful Response
@@ -1409,6 +1411,126 @@ Delete an existing experience.
     ```
 
 * Error response: Couldn't find a Booking with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
+## WISHLIST
+
+### Get all of the current Users's wishlists
+
+Return all the wishlists that the current user has shared
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/wishlists/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Wishlists": [
+        {
+          "id": 1,
+          "userId": 2,
+          "spotId": 1,
+          "title": "By the sea",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+
+### Create wishlist from a Spot based on the spot's id
+
+Create and return a new wishlist for the current user.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/wishlists/new
+  * Body:
+
+    ```json
+    {
+      "title": "San Diego",
+    }
+    ```
+
+
+### Edit an Experience
+
+Update and return an existing wishlist.
+
+* Require Authentication: true
+* Require proper authorization: Wishlist must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/wishlist/:wishlistId
+  * Body:
+
+    ```json
+    {
+      "title": "new title"
+    }
+    ```
+
+* Error response: Couldn't find the wishlist with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
+### Delete a wishlist
+
+Delete an existing wishlist.
+
+* Require Authentication: true
+* Require proper authorization: Wishlist must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/wishlists/:wishlistId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Wishlist with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
