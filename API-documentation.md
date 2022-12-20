@@ -1,6 +1,6 @@
 # API Documentation
 
-## USER AUTHENTICATION/AUTHORIZATION
+## User Authentication/Authorization
 
 ***
 
