@@ -1608,7 +1608,7 @@ Create and return the new item for a wishlist specified by id
 
     ```json
     {
-      spotId: 1
+      "spotId": 1
     }
     ```
 
