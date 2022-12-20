@@ -1593,6 +1593,24 @@ Delete an existing wishlist.
     }
     ```
 
+### Add spot to a Wishlist
+
+Create and return the new item for a wishlist specified by id
+
+* Require Authentication: true
+* Require proper authorization: Wishlist must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/wishlist/:wishlistId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      spotId: 1
+    }
+    ```
 
 ## IMAGES
 
