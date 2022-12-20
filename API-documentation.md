@@ -1259,6 +1259,7 @@ Return all the experiences that the current user has shared
         {
           "id": 1,
           "userId": 2,
+          "spotId": 1,
           "duration": "2 weeks",
           "tags": ["road trip", "excited"],
           "content": "The content details of the experience",
@@ -1293,6 +1294,7 @@ Return all the experiences for a spot specified by id.
         {
           "id": 1,
           "userId": 2,
+          "spotId": 1,
           "duration": "2 weeks",
           "tags": ["road trip", "excited"],
           "content": "The content details of the experience",
@@ -1326,7 +1328,7 @@ Create and return a new experience from the spots specified by ids.
 * Require proper authorization: Spot must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/experiences
+  * URL: /api/spots/:spotId/experiences
   * Body:
 
     ```json
@@ -1335,6 +1337,30 @@ Create and return a new experience from the spots specified by ids.
       "tags": ["road trip", "excited"],
       "content": "The content details of the experience",
       "name": "The name of the experience"
+    }
+    ```
+
+* Successful Response:
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Experiences": [
+        {
+          "id": 1,
+          "userId": 2,
+          "spotId": 1,
+          "duration": "2 weeks",
+          "tags": ["road trip", "excited"],
+          "content": "The content details of the experience",
+          "name": "The name of the experience"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
@@ -1369,6 +1395,30 @@ Update and return an existing experience.
       "tags": ["road trip", "excited"],
       "content": "The content details of the experience",
       "name": "The name of the experience"
+    }
+    ```
+
+* Successful Response:
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Experiences": [
+        {
+          "id": 1,
+          "userId": 2,
+          "spotId": 1,
+          "duration": "2 weeks",
+          "tags": ["road trip", "excited"],
+          "content": "The content details of the experience",
+          "name": "The name of the experience"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
