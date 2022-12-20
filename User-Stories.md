@@ -97,7 +97,7 @@
     * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries
       * So that I can try again without needing to refill forms I entered valid data into.
 
-### Update a spot
+### Update a review
 * As a logged in user, I am able to edit an existing review that I posted to a spot.
   * When I am on the editing review Modal:
     * I would like to be able to enter the new review for the spot on a clearly laid out form.
@@ -107,7 +107,7 @@
       * So that I can try again without needing to refill forms I entered valid data into.
 
 
-### Delete
+### Delete a review
 * As a logged in user, I am able to delete an existing review that I previously posted.
   * When I click the delete button, there should be a Modal pop up to confirm if I really want to delete the review.
   * After deleting the spot, I would like the website to redirect me to the spot detail page.
