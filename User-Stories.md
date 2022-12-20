@@ -1,6 +1,6 @@
-***
-
 ## 1. Users
+
+***
 
 ### Sign Up
 
@@ -38,9 +38,10 @@
     * I can log out of my account and be redirected to a page displaying recent FauxTweets.
       * So that I can easily log out to keep my information secure.
 
-***
 
 ## 2. Spots
+
+***
 
 ### View all spots
 
@@ -78,9 +79,10 @@
   * When I click the delete button, there should be a Modal pop up to confirm if I really want to delete the spot.
   * After deleting the spot, I would like the website to redirect me to the page that shows all my posted spots.
 
-***
 
 ## 3. Review
+
+***
 
 ### View all reviews
 
@@ -116,9 +118,10 @@
   * When I click the delete button, there should be a Modal pop up to confirm if I really want to delete the review.
   * After deleting the spot, I would like the website to redirect me to the spot detail page.
 
-***
 
 ## 4. Booking
+
+***
 
 ### View all bookings
 
