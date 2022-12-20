@@ -1601,7 +1601,7 @@ Create and return the new item for a wishlist specified by id
 * Require proper authorization: Wishlist must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/wishlist/:wishlistId
+  * URL: /api/spots/:spotId/wishlist/:wishlistId
   * Headers:
     * Content-Type: application/json
   * Body:
