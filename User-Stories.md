@@ -39,3 +39,80 @@
 
 ## Spots
 
+### View all spots
+
+* As an unregistered and unauthorized, or a logged in user, I am able to browse all spots in the homepage with a preview image and able to click to view the next image of the spot, and I am also able to view the name, location, most recent availability, and price of each spot.
+  * While I click one of the spot:
+    * I can read all the details about the spot:
+      * Five images with a button to show all photos as a Modal;
+      * Conditions about the spot;
+      * Calendar that shows the availability of the spot (clickable);
+      * A fixed position box for booking;
+      * The review block, Map, and host information
+
+### Create a spot
+
+* As a logged in user, I am able to create a new spot for my account with the required data.
+  * When I am on the creating spot page:
+    * I would like to be able to enter the spot information on a clearly laid out form.
+    * I would like the website to redirect me to the new created spot's detail page when I click the Create button
+  * When I enter invalid data on the form:
+    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries
+      * So that I can try again without needing to refill forms I entered valid data into.
+
+### Update a spot
+* As a logged in user, I am able to edit an existing spot that I previously posted.
+  * When I am on the editing spot page:
+    * I would like to be able to enter the new information about the spot on a clearly laid out form.
+    * I would like the website to redirect me to the spot's detail page when I click the Create button with the updated information.
+  * When I enter invalid data on the form:
+    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries
+      * So that I can try again without needing to refill forms I entered valid data into.
+
+
+### Delete
+* As a logged in user, I am able to delete an existing spot that I previously posted.
+  * When I click the delete button, there should be a Modal pop up to confirm if I really want to delete the spot.
+  * After deleting the spot, I would like the website to redirect me to the page that shows all my posted spots.
+
+
+## Review
+
+### View all reviews
+
+* As a logged in user, I would like to read all my posted reviews when I click the "my review" button
+  * While on the my review page, I would like to see:
+    * The short information about the spot that I review:
+      * A preview image, the date I stay.
+    * The date that I posted my review.
+    * The update, delete button for each review
+
+### Create a review
+
+* As a logged in user, I am able to post a review for the spot that I stayed or I canceled.
+  * When I am on the creating review page:
+    * I would like to be able to enter the review content and the rating on a clearly laid out form.
+    * I would like the website to redirect me to the spot's detail page when I click the Create button
+  * When I enter invalid data on the form:
+    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries
+      * So that I can try again without needing to refill forms I entered valid data into.
+
+### Update a spot
+* As a logged in user, I am able to edit an existing review that I posted to a spot.
+  * When I am on the editing review Modal:
+    * I would like to be able to enter the new review for the spot on a clearly laid out form.
+    * I would like the website to redirect me to the spot's detail page when I click the Update button with the updated information.
+  * When I enter invalid data on the form:
+    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries
+      * So that I can try again without needing to refill forms I entered valid data into.
+
+
+### Delete
+* As a logged in user, I am able to delete an existing review that I previously posted.
+  * When I click the delete button, there should be a Modal pop up to confirm if I really want to delete the review.
+  * After deleting the spot, I would like the website to redirect me to the spot detail page.
+
+
+
+
+
