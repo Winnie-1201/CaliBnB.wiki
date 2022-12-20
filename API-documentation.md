@@ -1,6 +1,8 @@
-## API Documentation
+# API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
+
+***
 
 ### All endpoints that require authentication
 
@@ -20,6 +22,7 @@ All endpoints that require a current user to be logged in.
     }
     ```
 
+
 ### All endpoints that require proper authorization
 
 All endpoints that require authentication and the current user does not have the
@@ -38,6 +41,8 @@ correct role(s) or permission(s).
       "statusCode": 403
     }
     ```
+
+***
 
 ### Get the Current User
 
@@ -64,6 +69,8 @@ Returns the information about the current user that is logged in.
       "username": "JohnSmith"
     }
     ```
+
+***
 
 ### Log In a User
 
@@ -131,6 +138,8 @@ information.
       }
     }
     ```
+
+***
 
 ### Sign Up a User
 
@@ -224,7 +233,11 @@ user's information.
     }
     ```
 
+***
+
 ## SPOTS
+
+***
 
 ### Get all Spots
 
@@ -257,13 +270,15 @@ Returns all the spots.
           "price": 123,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
+          "reviews": "a list of reviews"
           "previewImage": "image url",
           "imageList": "imgId, imgId, ..."
         }
       ]
     }
     ```
+
+***
 
 ### Get all Spots owned by the Current User
 
@@ -296,12 +311,14 @@ Returns all the spots owned (created) by the current user.
           "price": 123,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
+          "reviews": "a list of reviews",
           "previewImage": "image url"
         }
       ]
     }
     ```
+
+***
 
 ### Get details of a Spot from an id
 
@@ -331,14 +348,24 @@ Returns the details of a spot specified by its id.
       "description": "Place where web developers are created",
       "price": 123,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-      "numReviews": 5,
-      "avgStarRating": 4.5,
-      "SpotImages": [
+      "updatedAt": "2021-11-19 20:39:36",
+      "reviews": [
+        {
+          "id": 1,
+          "content": "sample review",
+          "cleanliness": 4,
+          "check_in": 5,
+          "communication": 3,
+          "value": 4,
+          "location": 5,
+          "accuracy": 4,
+        },
+      ], 
+      "images": [
         {
           "id": 1,
           "url": "image url",
-          "preview": true
+          "preview": false
         },
         {
           "id": 2,
@@ -346,10 +373,12 @@ Returns the details of a spot specified by its id.
           "preview": false
         }
       ],
-      "Owner": {
+      "owner": {
         "id": 1,
         "firstName": "John",
-        "lastName": "Smith"
+        "lastName": "Smith",
+        "username": "demo",
+        "icon": "img_url"
       }
     }
     ```
@@ -366,6 +395,8 @@ Returns the details of a spot specified by its id.
       "statusCode": 404
     }
     ```
+
+***
 
 ### Create a Spot
 
@@ -389,7 +420,7 @@ Creates and returns a new spot.
       "description": "Place where web developers are created",
       "price": 123,
       "images": "img1Id, img2Id, ...",
-      "previewImg": "image"
+      "previewImg": "img_url"
     }
     ```
 
@@ -412,8 +443,27 @@ Creates and returns a new spot.
       "price": 123,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
-      "images": "img1Id, img2Id, ...",
-      "previewImg": "image"
+      "previewImg": "image",
+      "reviews": [],
+      "images": [
+        {
+          "id": 1,
+          "url": "image url",
+          "preview": false
+        },
+        {
+          "id": 2,
+          "url": "image url",
+          "preview": false
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "username": "demo",
+        "icon": "img_url"
+      }
     }
     ```
 
@@ -432,8 +482,6 @@ Creates and returns a new spot.
         "city": "City is required",
         "state": "State is required",
         "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
         "price": "Price per day is required",
@@ -442,6 +490,7 @@ Creates and returns a new spot.
     }
     ```
 
+***
 
 ### Edit a Spot
 
@@ -487,10 +536,27 @@ Updates and returns an existing spot.
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "images": "img1Id, img2Id, ...",
-      "previewImg": "image",
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-20 10:06:40",
+      "images": [
+        {
+          "id": 1,
+          "url": "image url",
+          "preview": false
+        },
+        {
+          "id": 2,
+          "url": "image url",
+          "preview": false
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "username": "demo",
+        "icon": "img_url"
+      }
     }
     ```
 
@@ -530,6 +596,8 @@ Updates and returns an existing spot.
     }
     ```
 
+***
+
 ### Delete a Spot
 
 Deletes an existing spot.
@@ -567,7 +635,12 @@ Deletes an existing spot.
     }
     ```
 
+
+***
+
 ## REVIEWS
+
+***
 
 ### Get all Reviews of the Current User
 
@@ -601,12 +674,14 @@ Returns all the reviews written by the current user.
           "accuracy": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
+          "user": {
             "id": 1,
             "firstName": "John",
-            "lastName": "Smith"
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
           },
-          "Spot": {
+          "spot": {
             "id": 1,
             "ownerId": 1,
             "address": "123 Disney Lane",
@@ -621,6 +696,8 @@ Returns all the reviews written by the current user.
       ]
     }
     ```
+
+***
 
 ### Get all Reviews by a Spot's id
 
@@ -643,7 +720,6 @@ Returns all the reviews that belong to a spot specified by id.
       "Reviews": [
         {
           "id": 1,
-          "userId": 1,
           "spotId": 1,
           "content": "This was an awesome spot!",
           "cleanliness": 5,
@@ -654,10 +730,11 @@ Returns all the reviews that belong to a spot specified by id.
           "accuracy": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
+          "user": {
             "firstName": "John",
-            "lastName": "Smith"
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
           }
         }
       ]
@@ -676,6 +753,8 @@ Returns all the reviews that belong to a spot specified by id.
       "statusCode": 404
     }
     ```
+
+***
 
 ### Create a Review for a Spot based on the Spot's id
 
@@ -710,7 +789,6 @@ Create and return a new review for a spot specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
       "spotId": 1,
       "content": "This was an awesome spot!",
       "cleanliness": 5,
@@ -720,7 +798,13 @@ Create and return a new review for a spot specified by id.
       "location": 5,
       "accuracy": 5,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "updatedAt": "2021-11-19 20:39:36",
+      "user": {
+        "firstName": "John",
+        "lastName": "Smith",
+        "username": "demo",
+        "icon": "img_url"
+      }
     }
     ```
 
@@ -773,6 +857,8 @@ Create and return a new review for a spot specified by id.
     ```
 
 
+***
+
 ### Edit a Review
 
 Update and return an existing review.
@@ -817,7 +903,14 @@ Update and return an existing review.
       "location": 5,
       "accuracy": 4,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-20 10:06:40",
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "username": "demo",
+        "icon": "img_url"
+      }
     }
     ```
 
@@ -854,6 +947,8 @@ Update and return an existing review.
       "statusCode": 404
     }
     ```
+
+***
 
 ### Delete a Review
 
@@ -892,7 +987,11 @@ Delete an existing review.
     }
     ```
 
+***
+
 ## BOOKINGS
+
+***
 
 ### Get all of the Current User's Bookings
 
@@ -916,7 +1015,7 @@ Return all the bookings that the current user has made.
         {
           "id": 1,
           "spotId": 1,
-          "Spot": {
+          "spot": {
             "id": 1,
             "ownerId": 1,
             "address": "123 Disney Lane",
@@ -975,10 +1074,12 @@ Return all the bookings for a spot specified by id.
     {
       "Bookings": [
         {
-          "User": {
-            "id": 2,
+          "user": {
+            "id": 1,
             "firstName": "John",
-            "lastName": "Smith"
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
           },
           "id": 1,
           "spotId": 1,
@@ -1004,6 +1105,8 @@ Return all the bookings for a spot specified by id.
       "statusCode": 404
     }
     ```
+
+***
 
 ### Create a Booking from a Spot based on the Spot's id
 
@@ -1086,6 +1189,8 @@ Create and return a new booking from a spot specified by id.
       }
     }
     ```
+
+***
 
 ### Edit a Booking
 
@@ -1184,6 +1289,8 @@ Update and return an existing booking.
     }
     ```
 
+***
+
 ### Delete a Booking
 
 Delete an existing booking.
@@ -1235,7 +1342,11 @@ Delete an existing booking.
     }
     ```
 
+***
+
 ## EXPERIENCES
+
+***
 
 ### Get all of the current Users's experiences
 
@@ -1265,12 +1376,20 @@ Return all the experiences that the current user has shared
           "content": "The content details of the experience",
           "name": "The name of the experience"
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "updatedAt": "2021-11-19 20:39:36",
+          "user": {
+            "id": 2,
+            "firstName": "John",
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
+          },
         }
       ]
     }
     ```
 
+***
 
 ### Get all experiences for a Spot based on the Spot's id
 
@@ -1279,7 +1398,7 @@ Return all the experiences for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /spi/spots/:spotId/experiences
+  * URL: /api/spots/:spotId/experiences
   * Body: none
 
 * Successful Response:
@@ -1300,7 +1419,14 @@ Return all the experiences for a spot specified by id.
           "content": "The content details of the experience",
           "name": "The name of the experience"
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "updatedAt": "2021-11-19 20:39:36",
+          "user": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
+          },
         }
       ]
     }
@@ -1319,6 +1445,7 @@ Return all the experiences for a spot specified by id.
     }
     ```
 
+***
 
 ### Create an Experience from spots based on the Spots' id.
 
@@ -1358,7 +1485,14 @@ Create and return a new experience from the spots specified by ids.
           "content": "The content details of the experience",
           "name": "The name of the experience"
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "updatedAt": "2021-11-19 20:39:36",
+          "user": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
+          },
         }
       ]
     }
@@ -1377,6 +1511,7 @@ Create and return a new experience from the spots specified by ids.
     }
     ```
 
+***
 
 ### Edit an Experience
 
@@ -1416,7 +1551,14 @@ Update and return an existing experience.
           "content": "The content details of the experience",
           "name": "The name of the experience"
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "updatedAt": "2021-11-19 20:39:36",
+          "user": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith",
+            "username": "demo",
+            "icon": "img_url"
+          },
         }
       ]
     }
@@ -1435,6 +1577,7 @@ Update and return an existing experience.
     }
     ```
 
+***
 
 ### Delete an Experience
 
@@ -1473,6 +1616,7 @@ Delete an existing experience.
     }
     ```
 
+***
 
 ## WISHLIST
 
@@ -1500,6 +1644,8 @@ Return all the wishlists that the current user has shared
           "userId": 2,
           "spotId": 1,
           "title": "By the sea",
+          "start": "nullable",
+          "end": "nullable"
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -1507,6 +1653,7 @@ Return all the wishlists that the current user has shared
     }
     ```
 
+***
 
 ### Create wishlist from a Spot based on the spot's id
 
@@ -1521,9 +1668,35 @@ Create and return a new wishlist for the current user.
     ```json
     {
       "title": "San Diego",
+      "start": "nullable",
+      "end": "nullable"
     }
     ```
 
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Wishlists": [
+        {
+          "id": 1,
+          "userId": 2,
+          "spotId": 1,
+          "title": "By the sea",
+          "start": "nullable",
+          "end": "nullable"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+***
 
 ### Edit an Experience
 
@@ -1539,6 +1712,31 @@ Update and return an existing wishlist.
     ```json
     {
       "title": "new title"
+      "start": "nullable",
+      "end": "nullable"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Wishlists": [
+        {
+          "id": 1,
+          "userId": 2,
+          "spotId": 1,
+          "title": "By the sea",
+          "start": "nullable",
+          "end": "nullable"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
@@ -1555,6 +1753,7 @@ Update and return an existing wishlist.
     }
     ```
 
+***
 
 ### Delete a wishlist
 
@@ -1593,6 +1792,8 @@ Delete an existing wishlist.
     }
     ```
 
+***
+
 ### Add spot to a Wishlist
 
 Create and return the new item for a wishlist specified by id
@@ -1608,11 +1809,35 @@ Create and return the new item for a wishlist specified by id
 
     ```json
     {
-      "spotId": 1
+      "title": "ocean view"
     }
     ```
 
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 2,
+      "spotId": 1,
+      "title": "By the sea",
+      "start": "nullable",
+      "end": "nullable"
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+
+    ```
+
+***
+
 ## IMAGES
+
+***
 
 ### Add images to a spot
 
@@ -1622,7 +1847,7 @@ Create and return new images for a spot specified by id.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: POST
-  * URL: /spots/:spotId/spot-images
+  * URL: /spots/:spotId/images
   * spotImages/
   * Headers:
     * Content-Type: application/json
@@ -1671,6 +1896,8 @@ Create and return new images for a spot specified by id.
     }
     ```
 
+***
+
 ### Delete a Spot Image
 
 Delete an existing image for a Spot.
@@ -1707,6 +1934,8 @@ Delete an existing image for a Spot.
       "statusCode": 404
     }
     ```
+
+***
 
 ## Add Query Filters to Get All Spots
 
