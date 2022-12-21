@@ -22,6 +22,12 @@ store = {
         ownerData,
       },
     },
+    currUserSpots: {
+      [spotId]: {
+        spotData,
+      },
+      optionalOrderedList: [],
+    },
   },
   reviews: {
     spot: {
