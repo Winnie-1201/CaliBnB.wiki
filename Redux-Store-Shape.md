@@ -36,7 +36,6 @@ store = {
         User: {
           userData,
         },
-        ReviewImages: [imagesData],
       },
       optionalOrderedList: [],
     },
@@ -49,7 +48,6 @@ store = {
         Spot: {
           spotData,
         },
-        ReviewImages: [imagesData],
       },
       optionalOrderedList: [],
     },
