@@ -10,21 +10,32 @@
 
 ### Homepage
 
-![IMG_2818](https://user-images.githubusercontent.com/97992495/208728018-ebeeba46-4a80-4549-89f7-0a6468faac9c.PNG)
+![IMG_2827](https://user-images.githubusercontent.com/57519738/211170697-5e39be7b-4818-46e9-ada3-8dc0a15fc278.jpg)
 
 
 ### Spot detail page
 
-![IMG_2819](https://user-images.githubusercontent.com/97992495/208728014-e0a166cc-ac0f-4498-be06-c4ac71c7d1c4.PNG)
+![IMG_2819](https://user-images.githubusercontent.com/57519738/211170704-6e7ada3b-2edc-4e46-98b4-679d65ade487.jpg)
 
 
-### Profile and Trips pages
+### Profile
 
-![IMG_2821](https://user-images.githubusercontent.com/97992495/208728009-6ad59246-caa3-4ee1-9d7f-15a0e33635ec.PNG)
+![IMG_2832](https://user-images.githubusercontent.com/57519738/211170714-cb7fa5b3-52f1-4acc-8596-00f0edcb0915.jpg)
 
 
-### Wishlist and Booking pages
+### Trips page
 
-![IMG_2820](https://user-images.githubusercontent.com/97992495/208728013-728c34a0-16e3-4700-b5e3-ee7f910d814a.PNG)
+![IMG_2833](https://user-images.githubusercontent.com/57519738/211170752-47f4978e-984c-4712-96fb-b86ae2d9b643.jpg)
+
+
+### Calibnb page
+
+![IMG_2830](https://user-images.githubusercontent.com/57519738/211170770-5c11db25-441e-49bd-a849-67520feb0077.jpg)
+
+
+### Create spot page
+
+![IMG_2831](https://user-images.githubusercontent.com/57519738/211170791-29865b87-e174-4cd5-b159-d830cd0363cb.jpg)
+
 
 
